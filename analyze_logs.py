@@ -1,10 +1,14 @@
 
 
 def parse_line(line: str)-> dict:
-    temp_list = line.split(' ')
-    temp_list[0] = temp_list[0][1:-1]
-    temp_list[1] = temp_list[1].split('=')[1]
-    temp_list[2] = temp_list[2].split('=')[1]
+    temp_list = line.strip().split()
+    if not temp_list:
+        raise ValueError("empty line")
+    if not(temp_list[0].startswith("[") and temp_list[0].endswith("]")):
+        raise ValueError(f"invalid level token: {temp_list[0]!r}")
+    temp_list[0] = temp_list[1:-1].upper()
+    temp_list[1] = temp_list[1].split('=', 1)[1]
+    temp_list[2] = temp_list[2].split('=', 1)[1]
     ret = {
         "level": temp_list[0],
         "cpu": temp_list[1],
@@ -14,9 +18,11 @@ def parse_line(line: str)-> dict:
 
 def load_records(path: str) -> list[dict]:
     ret = []
-    with open(path) as openFile:
-        log_lines = openFile.readlines()
-        ret = [parse_line(line) for line in log_lines if line.strip()]
+    with open(path, encoding="utf-8") as openFile:
+        for line in openFile:
+            if not line.strip():
+                continue
+            ret.append(parse_line(line))
     return ret
 
 def summarize(record: list[dict]) -> dict:
@@ -60,4 +66,5 @@ def main():
         print(e)
 
 
-main()
+if __name__ == "__main__":
+    main()
