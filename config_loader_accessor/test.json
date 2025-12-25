@@ -1,0 +1,22 @@
+{
+  "db": {
+    "host": "localhost",
+    "port": 5432,
+    "replica": {
+      "host": "replica.local",
+      "port": 5433
+    }
+  },
+  "service": {
+    "timeout": 30,
+    "retries": 3,
+    "features": {
+      "beta": true,
+      "audit": false
+    }
+  },
+  "logging": {
+    "level": "info",
+    "targets": ["stdout", "file"]
+  }
+}
